@@ -1,0 +1,65 @@
+digraph airflow_pipeline {
+  graph [
+    rankdir=TB,
+    bgcolor="white",
+    pad="0.35",
+    nodesep="0.45",
+    ranksep="0.55",
+    splines=ortho,
+    fontname="Arial",
+    label="DAG-пайплайн Apache Airflow для прогнозирования оттока пользователей",
+    labelloc=t,
+    fontsize=20
+  ];
+
+  node [
+    shape=box,
+    style="rounded,filled",
+    fillcolor="white",
+    color="#333333",
+    penwidth=1.3,
+    fontname="Arial",
+    fontsize=13,
+    margin="0.16,0.10"
+  ];
+
+  edge [
+    color="#333333",
+    arrowsize=0.8,
+    penwidth=1.2
+  ];
+
+  validate [
+    label="validate_kaggle_files\nПроверка файлов Kaggle-датасета"
+  ];
+
+  load_raw [
+    label="load_raw_to_postgres\nЗагрузка исходных таблиц в raw-слой PostgreSQL"
+  ];
+
+  export_raw [
+    label="export_raw_to_generated\nЭкспорт подготовленных данных для ML-контура"
+  ];
+
+  train [
+    label="train_models\nОбучение моделей прогнозирования оттока"
+  ];
+
+  calibrate [
+    label="calibrate_risk_segments\nКалибровка risk_score и risk_band"
+  ];
+
+  marts [
+    label="build_superset_marts\nФормирование аналитических витрин"
+  ];
+
+  load_marts [
+    label="load_marts_to_postgres\nЗагрузка витрин в PostgreSQL"
+  ];
+
+  smoke [
+    label="smoke_check_postgres_marts\nКонтрольная проверка витрин"
+  ];
+
+  validate -> load_raw -> export_raw -> train -> calibrate -> marts -> load_marts -> smoke;
+}

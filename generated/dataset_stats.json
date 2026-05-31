@@ -1,0 +1,9 @@
+{
+  "n_users": 5000,
+  "n_movies": 1000,
+  "n_watch": 149160,
+  "n_search": 25776,
+  "n_rec": 29637,
+  "n_reviews": 2138,
+  "churn_rate": 0.2076
+}

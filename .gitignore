@@ -1,0 +1,53 @@
+# Virtual environments
+.venv-airflow/
+.venv-superset/
+.venv-superset-new/
+.venv-ml/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Matplotlib cache
+.matplotlib-cache/
+generated/mpl_cache/
+generated/mplconfig/
+
+# PyTorch temp files
+.pt_tmp/
+*.ckpt
+lightning_logs/
+logs/
+catboost_info/
+
+# Large binary model files
+*.pt
+*.pkl
+*.ckpt
+
+# CSV data files (большой объём)
+generated/*.csv
+generated/airflow_home/
+
+# SQLite databases
+generated/superset/*.db
+generated/superset/*.sqlite
+generated/superset/superset_home/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Word temp files
+~$*.docx
+
+# Kilo IDE
+.kilo/node_modules/
+
+# Env files
+.env
+*.env

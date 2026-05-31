@@ -1,0 +1,99 @@
+@startuml
+title DFD-диаграмма потока данных программного комплекса
+
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam linetype ortho
+skinparam nodesep 45
+skinparam ranksep 45
+skinparam ArrowColor #333333
+skinparam defaultTextAlignment center
+skinparam wrapWidth 155
+skinparam maxMessageSize 90
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontColor #222222
+}
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontColor #222222
+}
+
+top to bottom direction
+
+' Внешние сущности
+rectangle "E1\nKaggle Dataset\nисходные CSV" as E1
+rectangle "E2\nData Scientist\nконтроль модели" as E2
+rectangle "E3\nМаркетолог /\nаналитик" as E3
+
+' Процессы
+rectangle "P1\nЗагрузка\nданных" as P1
+rectangle "P2\nПодготовка\nи обогащение" as P2
+rectangle "P3\nПрогнозирование\nоттока" as P3
+rectangle "P4\nСегментация\nриска" as P4
+rectangle "P5\nФормирование\nвитрин" as P5
+rectangle "P6\nВизуализация\nв Superset" as P6
+
+' Хранилища данных
+database "D1\nИсходные таблицы\nusers, movies,\nwatch_history,\nsearch_logs,\nrecommendation_logs,\nreviews" as D1
+
+database "D2\nПризнаковый слой\nтабличные признаки\nи последовательности" as D2
+
+database "D3\nПрогнозный слой\nchurn_probability,\nrisk_score,\nrisk_band" as D3
+
+database "D4\nАналитические витрины\nrisk_monthly,\nhigh_risk_features,\nrecommendation_summary,\nretention_playbook" as D4
+
+' Основной поток: компактная компоновка 3 x 4
+E1 --> P1 : CSV
+P1 --> D1 : таблицы
+D1 --> P2 : исходные\nданные
+P2 --> D2 : признаки
+D2 --> P3 : вход\nмодели
+P3 --> D3 : прогнозы
+D3 --> P4 : риск
+P4 --> P5 : сегменты\nи действия
+P5 --> D4 : витрины
+D4 --> P6 : данные\nдля BI
+P6 --> E3 : дашборды\nи отчеты
+
+' Дополнительные управляющие потоки
+E2 --> P3 : параметры\nмодели
+E2 --> P4 : правила\nкалибровки
+D1 --> P5 : справочники
+
+' Явная раскладка по рядам для А4
+E1 -[hidden]right- P1
+P1 -[hidden]right- D1
+
+P2 -[hidden]right- D2
+D2 -[hidden]right- P3
+
+D3 -[hidden]right- P4
+P4 -[hidden]right- P5
+
+D4 -[hidden]right- P6
+P6 -[hidden]right- E3
+
+D1 -[hidden]down- P2
+P3 -[hidden]down- D3
+P5 -[hidden]down- D4
+
+E2 -[hidden]down- D2
+
+note right of P4
+Вероятность оттока преобразуется
+в бизнес-риск, сегмент риска
+и рекомендуемое действие.
+end note
+
+note right of D4
+Витрины используются
+для построения дашбордов
+в Apache Superset.
+end note
+
+@enduml

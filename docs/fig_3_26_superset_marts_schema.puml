@@ -1,0 +1,160 @@
+@startuml
+title ER-диаграмма аналитических витрин для Apache Superset
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam linetype ortho
+skinparam ArrowColor #333333
+skinparam roundcorner 6
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontColor #222222
+}
+
+hide circle
+left to right direction
+
+entity "user_churn_mart" as user_mart {
+  * user_id : text
+  --
+  country : text
+  subscription_plan : text
+  monthly_spend : real
+  actual_churn : integer
+  business_risk_score : real
+  risk_band : text
+  primary_risk_driver : text
+  recommended_action : text
+  revenue_at_risk : real
+  completion_rate : real
+  rec_ctr : real
+  search_frustration_score : real
+}
+
+entity "dashboard_risk_segment_summary" as risk_segment {
+  * risk_band : text
+  --
+  users : integer
+  churn_rate : real
+  avg_risk_score : real
+  revenue_at_risk : real
+  avg_completion_rate : real
+  avg_rec_ctr : real
+  avg_search_frustration : real
+}
+
+entity "dashboard_risk_monthly" as risk_monthly {
+  * month : date
+  --
+  active_users : integer
+  avg_risk_score : real
+  high_risk_users : integer
+  churn_rate : real
+  revenue_at_risk : real
+  avg_progress : real
+}
+
+entity "dashboard_high_risk_features" as risk_features {
+  * feature : text
+  --
+  feature_label : text
+  high_risk_mean : real
+  low_medium_risk_mean : real
+  delta_high_minus_other : real
+  interpretation : text
+}
+
+entity "dashboard_recommendation_monthly" as rec_monthly {
+  * month : date
+  --
+  recommendations : integer
+  clicks : integer
+  ctr : real
+  exposed_churn_rate : real
+  avg_recommendation_score : real
+}
+
+entity "dashboard_recommendation_type_summary" as rec_type {
+  * recommendation_type : text
+  * risk_band : text
+  --
+  recommendations : integer
+  clicks : integer
+  ctr : real
+  exposed_churn_rate : real
+  avg_recommendation_score : real
+}
+
+entity "dashboard_genre_recommendation_summary" as rec_genre {
+  * genre_primary : text
+  * risk_band : text
+  --
+  recommendations : integer
+  clicks : integer
+  ctr : real
+  exposed_churn_rate : real
+  avg_recommendation_score : real
+}
+
+entity "dashboard_retention_playbook_full" as playbook {
+  * risk_driver : text
+  --
+  segment_condition : text
+  recommended_campaign : text
+  channel : text
+  metric_to_monitor : text
+  success_kpi : text
+  users : integer
+  revenue_at_risk : real
+}
+
+entity "content_performance" as content {
+  * genre_primary : text
+  * content_type : text
+  * risk_band : text
+  --
+  sessions : integer
+  unique_users : integer
+  avg_progress : real
+  completion_rate : real
+  exposed_churn_rate : real
+}
+
+entity "behavior_insights" as behavior {
+  * metric : text
+  --
+  active_mean : real
+  churned_mean : real
+  delta_churned_minus_active : real
+  business_readout : text
+}
+
+entity "Apache Superset dashboards" as dashboards {
+  * dashboard_slug : text
+  --
+  vkr-marketing-insights-dashboard
+  vkr-marketing-reports-dashboard
+}
+
+user_mart ||--o{ risk_segment : группировка по risk_band
+user_mart ||--o{ risk_monthly : агрегация по month
+user_mart ||--o{ risk_features : сравнение сегментов риска
+user_mart ||--o{ rec_monthly : + recommendation_logs
+user_mart ||--o{ rec_type : + recommendation_logs
+user_mart ||--o{ rec_genre : + recommendation_logs, movies
+user_mart ||--o{ playbook : по risk_driver
+user_mart ||--o{ content : + watch_history, movies
+user_mart ||--o{ behavior : сравнение churn / active
+
+risk_segment }o--|| dashboards : визуализация
+risk_monthly }o--|| dashboards : визуализация
+risk_features }o--|| dashboards : визуализация
+rec_monthly }o--|| dashboards : визуализация
+rec_type }o--|| dashboards : визуализация
+rec_genre }o--|| dashboards : визуализация
+playbook }o--|| dashboards : визуализация
+content }o--|| dashboards : отчетные срезы
+behavior }o--|| dashboards : интерпретация
+
+@enduml

@@ -1,0 +1,7 @@
+risk_driver,recommended_campaign,channel,metric_to_monitor,success_kpi
+early_drop,Short-content rescue,Push + in-app rail,early_drop_rate,Increase completion_rate
+low_completion,Continue-watching nudge,Email + home-page module,completion_rate,Recover unfinished sessions
+search_frustration,Search recovery campaign,In-app search banners,no_click_rate,Reduce searches without clicks
+recommendation_ignored,Recommendation refresh,Personalized carousel A/B test,rec_ctr,Increase recommendation CTR
+low_recent_activity,Win-back offer,Email + push,days_since_last_activity,Bring user back within 7 days
+low_content_fit,Taste refresh survey,In-app modal,content_fit_score,Improve content fit and rec CTR

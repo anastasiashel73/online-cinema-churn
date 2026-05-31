@@ -1,0 +1,95 @@
+@startuml
+title Общая схема программного комплекса прогнозирования оттока пользователей
+
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam linetype ortho
+skinparam nodesep 65
+skinparam ranksep 65
+skinparam ArrowColor #333333
+skinparam defaultTextAlignment center
+skinparam wrapWidth 220
+skinparam maxMessageSize 120
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontColor #222222
+}
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontColor #222222
+}
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontColor #222222
+}
+
+top to bottom direction
+
+rectangle "Внешний источник данных" as source_layer {
+  database "Kaggle Dataset\nOnline Cinema User Behavior\nand Churn Dataset" as kaggle
+}
+
+rectangle "Контур оркестрации" as orchestration {
+  component "Apache Airflow\nDAG: online_cinema_churn_prod_pipeline" as airflow
+}
+
+rectangle "Слой хранения данных" as storage {
+  database "PostgreSQL\nraw-слой\nисходные таблицы" as raw_db
+  database "PostgreSQL / SQLite\nаналитические витрины" as mart_db
+}
+
+rectangle "Контур обработки и моделирования" as processing {
+  component "Подготовка данных\nPython, pandas\nочистка, типизация,\nобъединение таблиц" as prep
+  component "Feature Engineering\nтабличные признаки\nи последовательности событий" as features
+  component "ML-контур\nLightGBM, MLP,\nTransformerEmb" as ml
+  component "Scoring\nchurn_probability,\nrisk_score, risk_band" as scoring
+}
+
+rectangle "BI и бизнес-интерпретация" as bi_layer {
+  component "Apache Superset\nдашборды риска,\nрекомендаций,\nretention playbook" as superset
+  component "Бизнес-выводы\nаудитории удержания,\nвыручка под риском,\nследующее действие" as decisions
+}
+
+' Вертикальный основной поток данных
+kaggle --> airflow : проверка и запуск пайплайна
+airflow --> raw_db : загрузка raw-таблиц
+raw_db --> prep : исходные таблицы
+prep --> features : очищенные данные
+features --> ml : признаки
+ml --> scoring : прогноз
+scoring --> mart_db : результаты модели
+mart_db --> superset : витрины
+superset --> decisions : интерпретация
+
+' Внутренний порядок внутри групп
+raw_db -[hidden]down- mart_db
+prep -[hidden]down- features
+features -[hidden]down- ml
+ml -[hidden]down- scoring
+superset -[hidden]down- decisions
+
+note right of airflow
+Airflow фиксирует порядок выполнения:
+1. проверка датасета;
+2. загрузка raw-слоя;
+3. подготовка признаков;
+4. обучение модели;
+5. расчет risk band;
+6. обновление витрин.
+end note
+
+note right of mart_db
+Ключевые витрины:
+user_churn_mart,
+dashboard_risk_monthly,
+dashboard_high_risk_features,
+dashboard_recommendation_summary,
+dashboard_retention_playbook_full.
+end note
+
+@enduml

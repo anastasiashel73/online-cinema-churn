@@ -1,0 +1,123 @@
+{
+  "feature_mode": "no_leakage",
+  "removed_leakage_like_aggregates": [
+    "avg_clicked_position",
+    "avg_helpful_ratio",
+    "avg_imdb_watched",
+    "avg_progress",
+    "avg_rating",
+    "avg_rec_position",
+    "avg_rec_score",
+    "avg_sentiment_score",
+    "avg_user_rating",
+    "binge_ratio",
+    "cancel_lead_days",
+    "completion_rate",
+    "content_fit_score",
+    "days_since_cancel",
+    "days_to_deactivation",
+    "early_drop_rate",
+    "engagement_score",
+    "filters_usage_rate",
+    "genre_diversity",
+    "genre_hop_rate",
+    "ignored_rec_rate",
+    "is_in_grace_period",
+    "is_manually_cancelled",
+    "loyalty_index",
+    "median_rating",
+    "negative_review_rate",
+    "netflix_original_rate",
+    "no_click_rate",
+    "positive_review_rate",
+    "rec_ctr",
+    "rec_ignore_streak",
+    "rewatch_rate",
+    "satisfaction_score",
+    "search_frustration_score",
+    "search_to_watch_ratio",
+    "series_abandon_rate",
+    "stop_rate",
+    "typo_rate",
+    "verified_review_rate",
+    "weekend_engagement_ratio"
+  ],
+  "comparison": {
+    "LightGBM": {
+      "mean_auc": 0.9452700077700078,
+      "best_auc": 0.9452700077700078,
+      "ap": 0.8404139603154235,
+      "accuracy": 0.905,
+      "best_f1": 0.7665847665659316,
+      "best_threshold": 0.6600000000000004
+    },
+    "CatBoost": {
+      "mean_auc": 0.944414092851593,
+      "best_auc": 0.944414092851593,
+      "ap": 0.8362434026442006,
+      "accuracy": 0.896,
+      "best_f1": 0.7558685445831955,
+      "best_threshold": 0.5800000000000003
+    },
+    "LightGBM+TransformerEmb": {
+      "mean_auc": 0.9750084984459985,
+      "best_auc": 0.9750084984459985,
+      "ap": 0.9366564027627142,
+      "accuracy": 0.941,
+      "best_f1": 0.8557457212504708,
+      "best_threshold": 0.7000000000000004,
+      "extractor_auc": 0.951522435897436
+    },
+    "MLP-Only (Tabular)": {
+      "mean_auc": 0.8831585081585083,
+      "std_auc": 0.0026952214452214407,
+      "best_auc": 0.888567162004662,
+      "ap": 0.6381379243772176,
+      "accuracy": 0.779,
+      "best_f1": 0.6653543306955639,
+      "best_threshold": 0.6400000000000003
+    },
+    "BiLSTM-Only (Sequence)": {
+      "mean_auc": 0.9033028603341103,
+      "std_auc": 0.0032445852758352656,
+      "best_auc": 0.9121139277389276,
+      "ap": 0.7791177392354036,
+      "accuracy": 0.865,
+      "best_f1": 0.7129629629464592,
+      "best_threshold": 0.6300000000000003
+    },
+    "Hybrid (BiLSTM+MLP)": {
+      "mean_auc": 0.9211829836829837,
+      "std_auc": 0.0013233294483293578,
+      "best_auc": 0.9182753010878012,
+      "ap": 0.7850763616366256,
+      "accuracy": 0.853,
+      "best_f1": 0.722358722340974,
+      "best_threshold": 0.7300000000000004
+    },
+    "Transformer-Only": {
+      "mean_auc": 0.9513403263403264,
+      "std_auc": 0.005785013597513544,
+      "best_auc": 0.9528639763014763,
+      "ap": 0.8716898430491206,
+      "accuracy": 0.899,
+      "best_f1": 0.8047619047427438,
+      "best_threshold": 0.7500000000000004
+    },
+    "Hybrid (Transformer+MLP)": {
+      "mean_auc": 0.9577900398212897,
+      "std_auc": 0.00590338480963476,
+      "best_auc": 0.9593167249417249,
+      "ap": 0.8935648261297104,
+      "accuracy": 0.905,
+      "best_f1": 0.8162291169256269,
+      "best_threshold": 0.7200000000000004
+    }
+  },
+  "best_architecture": "LightGBM+TransformerEmb",
+  "best_neural": "Hybrid (Transformer+MLP)",
+  "best_baseline": "LightGBM+TransformerEmb",
+  "top_features": {},
+  "ablation": {},
+  "kfold_cv": {}
+}

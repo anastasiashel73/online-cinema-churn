@@ -1,0 +1,11 @@
+metric,active_mean,churned_mean,delta_churned_minus_active,business_readout
+avg_progress,50.219484756597474,25.064696168026977,-25.154788588570497,Churned users watch less of selected content (lower by 25.155)
+completion_rate,0.48824126082769453,0.3624525597813584,-0.12578870104633616,Churned users complete fewer sessions (lower by 0.126)
+early_drop_rate,0.02997319689395369,0.24659816439510066,0.21662496750114696,Churned users abandon content earlier (higher by 0.217)
+no_click_rate,0.286060034757168,0.3123163268660836,0.026256292108915613,Churned users more often search without clicking (higher by 0.026)
+search_frustration_score,0.4637151279008893,0.4865560447627819,0.0228409168618926,Search friction is higher for churned users (higher by 0.023)
+rec_ctr,0.13291072738424506,0.09751669440114817,-0.03539403298309689,Recommendation clicks are weaker among churned users (lower by 0.035)
+ignored_rec_rate,0.7726588928689195,0.8034356865512328,0.03077679368231323,Churned users ignore more recommendations (higher by 0.031)
+avg_rating,1.1612320675105485,0.8748412698412698,-0.2863907976692788,Churned users leave weaker ratings (lower by 0.286)
+content_fit_score,0.33635849011370994,0.21757288767041202,-0.11878560244329792,Content fit is weaker among churned users (lower by 0.119)
+days_since_last_activity,12.298227848101266,10.962857142857143,-1.3353707052441237,Churned users have longer inactivity windows (lower by 1.335)

@@ -1,0 +1,12 @@
+metric,value
+users,5000.0
+movies,1000.0
+watch_sessions,144769.0
+search_events,25291.0
+recommendation_events,29327.0
+reviews,2144.0
+churn_rate,0.21
+median_events_per_user,39.0
+mean_events_per_user,40.31
+search_no_click_rate,0.3436
+recommendation_ctr,0.1511

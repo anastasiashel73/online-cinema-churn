@@ -1,0 +1,65 @@
+@startuml
+title Production-like контур обновления прогнозов оттока
+
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam linetype ortho
+skinparam ArrowColor #333333
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontColor #222222
+}
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontColor #222222
+}
+
+left to right direction
+
+actor "Аналитик" as analyst
+
+rectangle "Kaggle Dataset\nOnline Cinema User Behavior\nand Churn Dataset" as kaggle
+
+rectangle "Apache Airflow\nDAG: online_cinema_churn_prod_pipeline" as airflow {
+  rectangle "1. validate_kaggle_files" as t1
+  rectangle "2. load_raw_to_postgres" as t2
+  rectangle "3. export_raw_to_generated" as t3
+  rectangle "4. train_models" as t4
+  rectangle "5. calibrate_risk_segments" as t5
+  rectangle "6. build_superset_marts" as t6
+  rectangle "7. load_marts_to_postgres" as t7
+  rectangle "8. smoke_check_postgres_marts" as t8
+}
+
+database "PostgreSQL\nschema raw\nисходные таблицы" as raw_db
+database "PostgreSQL\nschema mart\nаналитические витрины" as mart_db
+
+rectangle "ML-контур\nLightGBM + TransformerEmb\nrisk score, risk band" as ml
+rectangle "Apache Superset\nдашборды маркетинга\nи продукта" as superset
+rectangle "CRM / retention campaigns\nаудитории удержания" as crm
+
+analyst --> kaggle : обновляет CSV\nиз Kaggle
+kaggle --> t1
+t1 --> t2
+t2 --> raw_db
+raw_db --> t3
+t3 --> t4
+t4 --> ml
+ml --> t5
+t5 --> t6
+t6 --> t7
+t7 --> mart_db
+mart_db --> t8
+mart_db --> superset
+mart_db --> crm : user_id,\nrisk_score,\nnext_best_action
+
+note bottom of airflow
+Airflow выполняет оркестрацию:
+контроль входных файлов, загрузку в PostgreSQL,
+запуск ML-пайплайна и обновление mart-слоя.
+end note
+
+@enduml

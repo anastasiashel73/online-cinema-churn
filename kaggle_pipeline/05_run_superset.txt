@@ -1,0 +1,9 @@
+Run Superset locally:
+
+SUPERSET_CONFIG_PATH=/Users/masya/model/superset_config.py .venv-superset/bin/superset run -h 127.0.0.1 -p 8088
+
+Open dashboards:
+
+http://127.0.0.1:8088/superset/dashboard/vkr-marketing-insights-dashboard/
+http://127.0.0.1:8088/superset/dashboard/vkr-marketing-reports-dashboard/
+http://127.0.0.1:8088/superset/dashboard/vkr-visual-insights-dashboard/

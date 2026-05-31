@@ -1,0 +1,6 @@
+risk_driver,segment_condition,recommended_campaign,channel,audience,metric_to_monitor,success_kpi,users,revenue_at_risk
+ignored_recommendations,Высокая доля проигнорированных рекомендаций,Персональная подборка по любимому жанру и свежим релизам,Push + email,Пользователи high/critical с низким rec_ctr,"CTR рекомендаций, возврат к просмотру",Рост CTR рекомендаций и снижение ignored_rec_rate,969.0,52556.03
+early_drop,Частые ранние остановки просмотра,"Короткий контент, трейлеры, подборки до 30 минут",In-app banner,Пользователи с высоким early_drop_rate,"completion_rate, avg_progress",Рост completion_rate,1.0,93.78
+search_frustration,Поиск без кликов или слабая релевантность выдачи,Улучшенная поисковая подборка и жанровые фильтры,In-app search suggestions,Пользователи с высоким no_click_rate,"no_click_rate, search_to_watch conversion",Снижение доли поисков без клика,194.0,11004.33
+inactive,Долгий период без активности,Win-back коммуникация с персональным оффером,Email + push,Пользователи с большим days_since_last_activity,"return_rate, watch_sessions",Возврат к просмотру в течение 7 дней,19.0,1587.28
+price_sensitive,Высокий риск и низкая вовлеченность на платном тарифе,Промо-предложение или временное расширение тарифа,Email,High risk users с высокой revenue_at_risk,"retention_rate, revenue_saved",Снижение оттока в группе высокого риска,0.0,0.0
